@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raw Aura – Global B2B Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script src="https://js-eu1.hsforms.net/forms/embed/147121627.js" defer></script>
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF7F2;
+    --charcoal: #1A1814;
+    --deep: #0D0C0A;
+    --gold: #C8A96E;
+    --gold-light: #E2C99A;
+    --gold-pale: #F0E4CA;
+    --muted: #6B6560;
+    --border: rgba(200, 169, 110, 0.25);
+    --border-light: rgba(200, 169, 110, 0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 5%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250, 247, 242, 0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-light);
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(250, 247, 242, 0.97);
+    box-shadow: 0 2px 40px rgba(200, 169, 110, 0.08);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    position: relative;
+  }
+
+  .logo-mark svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: 0.04em;
+  }
+
+  .logo-text span {
+    color: var(--gold);
+  }
+
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-ghost {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .btn-ghost:hover { color: var(--gold); }
+
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--deep);
+    background: var(--gold);
+    border: none;
+    padding: 10px 22px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 72px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(200, 169, 110, 0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 10% 20%, rgba(200, 169, 110, 0.04) 0%, transparent 60%);
+  }
+
+  .hero-left {
+    padding: 8% 6% 8% 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s ease 0.35s forwards;
+  }
+
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 460px;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+
+  .trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s ease 0.65s forwards;
+  }
+
+  .trust-chip {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .trust-chip::before {
+    content: '✓';
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+
+  .btn-outline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: transparent;
+    border: 1px solid rgba(26, 24, 20, 0.25);
+    padding: 11px 24px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── HERO RIGHT (FORM PANEL) ── */
+  .hero-right {
+    background: var(--charcoal);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8% 7%;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.4s forwards;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 169, 110, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 169, 110, 0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .form-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .form-label::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .form-desc {
+    font-size: 0.85rem;
+    color: rgba(245, 240, 232, 0.5);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .hs-form-frame {
+    --hs-color-primary: #C8A96E !important;
+  }
+
+  /* HubSpot form overrides */
+  .hero-right .hs-form-frame {
+    width: 100%;
+  }
+
+  .form-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  /* ── SECTION HELPERS ── */
+  section { position: relative; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 5%;
+  }
+
+  .section-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--charcoal);
+    max-width: 700px;
+    margin-bottom: 16px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-body {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 580px;
+    margin-bottom: 60px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border-light);
+  }
+
+  /* ── POSITIONING SECTION ── */
+  .positioning {
+    background: var(--warm-white);
+  }
+
+  .positioning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border-light);
+    margin-top: 60px;
+  }
+
+  .pos-card {
+    background: var(--warm-white);
+    padding: 48px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+
+  .pos-card:hover { background: #FAF5ED; }
+
+  .pos-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.5s ease;
+  }
+
+  .pos-card:hover::before { height: 100%; }
+
+  .pos-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 24px;
+    opacity: 0.7;
+  }
+
+  .pos-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+  }
+
+  .pos-card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── PAIN POINTS ── */
+  .pain {
+    background: var(--charcoal);
+  }
+
+  .pain .section-title { color: var(--cream); }
+  .pain .section-body { color: rgba(245, 240, 232, 0.55); }
+  .pain .section-eyebrow { color: var(--gold); }
+  .pain .section-eyebrow::before { background: var(--gold); }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  .pain-card {
+    border: 1px solid rgba(200, 169, 110, 0.15);
+    padding: 36px 32px;
+    position: relative;
+    transition: border-color 0.4s, transform 0.4s;
+    cursor: default;
+  }
+
+  .pain-card:hover {
+    border-color: rgba(200, 169, 110, 0.45);
+    transform: translateY(-4px);
+  }
+
+  .pain-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(200, 169, 110, 0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .pain-card h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .pain-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(245, 240, 232, 0.5);
+    font-weight: 300;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    background: var(--cream);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: calc(12.5% + 12px);
+    right: calc(12.5% + 12px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+    opacity: 0.3;
+  }
+
+  .step {
+    padding: 0 24px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .step.visible { opacity: 1; transform: translateY(0); }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gold);
+    background: var(--cream);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+    letter-spacing: 0.01em;
+  }
+
+  .step p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── FIT SECTION ── */
+  .fit {
+    background: var(--warm-white);
+  }
+
+  .fit-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .fit-list {
+    list-style: none;
+    margin-top: 40px;
+  }
+
+  .fit-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    font-weight: 400;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .fit-list li.visible { opacity: 1; transform: translateX(0); }
+
+  .fit-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    min-width: 6px;
+    background: var(--gold);
+    margin-top: 8px;
+    transform: rotate(45deg);
+  }
+
+  .fit-visual {
+    position: relative;
+    height: 500px;
+    background: var(--charcoal);
+    overflow: hidden;
+  }
+
+  .fit-visual-inner {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(200, 169, 110, 0.08) 0%, transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+    padding: 48px;
+  }
+
+  .categories-display {
+    width: 100%;
+  }
+
+  .cat-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(200, 169, 110, 0.12);
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .cat-row:last-child { border-bottom: none; }
+
+  .cat-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .cat-row:hover .cat-dot { opacity: 1; }
+
+  /* ── COMPARISON ── */
+  .compare {
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .compare-table {
+    width: 100%;
+    margin-top: 60px;
+    border-collapse: collapse;
+  }
+
+  .compare-table thead tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-table th {
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .compare-table th:nth-child(2) {
+    color: var(--gold);
+  }
+
+  .compare-table tbody tr {
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.3s;
+  }
+
+  .compare-table tbody tr:hover { background: rgba(200, 169, 110, 0.04); }
+
+  .compare-table td {
+    padding: 20px 24px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .compare-table td:first-child {
+    font-weight: 500;
+    color: var(--charcoal);
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+  }
+
+  .compare-table td:nth-child(2) {
+    color: var(--charcoal);
+    font-weight: 400;
+  }
+
+  .badge-good {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--charcoal);
+    font-size: 0.88rem;
+  }
+
+  .badge-good::before {
+    content: '✓';
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+
+  .badge-bad {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    opacity: 0.7;
+  }
+
+  .badge-bad::before {
+    content: '✕';
+    color: #b08080;
+    font-size: 0.75rem;
+  }
+
+  /* ── ADVANTAGE ── */
+  .advantage {
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .advantage::before {
+    content: 'ROI';
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22vw;
+    font-weight: 300;
+    color: rgba(200, 169, 110, 0.03);
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .advantage .section-title { color: var(--cream); }
+  .advantage .section-eyebrow { color: var(--gold); }
+  .advantage .section-eyebrow::before { background: var(--gold); }
+
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(200, 169, 110, 0.1);
+    margin-top: 60px;
+  }
+
+  .adv-card {
+    background: var(--charcoal);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+
+  .adv-card:hover { background: #1f1d1a; }
+
+  .adv-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.4;
+    margin-bottom: 12px;
+  }
+
+  .adv-card h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .adv-card p {
+    font-size: 0.83rem;
+    line-height: 1.65;
+    color: rgba(245, 240, 232, 0.45);
+    font-weight: 300;
+  }
+
+  /* ── EARLY ACCESS SECTION ── */
+  .early {
+    background: var(--warm-white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .early::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .early-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 100px 5%;
+    text-align: center;
+  }
+
+  .early-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200, 169, 110, 0.1);
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 36px;
+  }
+
+  .early-badge::before { content: '★'; font-size: 0.65rem; }
+
+  .early .section-title {
+    margin: 0 auto 20px;
+    text-align: center;
+  }
+
+  .early .section-body {
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  .perks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border-light);
+    text-align: left;
+    margin-bottom: 60px;
+  }
+
+  .perk {
+    background: var(--warm-white);
+    padding: 28px 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: background 0.3s;
+  }
+
+  .perk:hover { background: #FAF5ED; }
+
+  .perk-icon {
+    color: var(--gold);
+    font-size: 1rem;
+    margin-top: 2px;
+    min-width: 16px;
+  }
+
+  .perk p {
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* ── MARKETS ── */
+  .markets {
+    background: var(--cream);
+  }
+
+  .markets-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .market-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .market-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-light);
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .market-item.visible { opacity: 1; transform: translateY(0); }
+
+  .market-flag {
+    font-size: 1.6rem;
+    min-width: 36px;
+    text-align: center;
+  }
+
+  .market-info h4 {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 2px;
+  }
+
+  .market-info p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .markets-visual {
+    position: relative;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .globe-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 169, 110, 0.2);
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+
+  .globe-ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+  .globe-ring:nth-child(2) { width: 300px; height: 300px; animation-delay: 0.8s; opacity: 0.6; }
+  .globe-ring:nth-child(3) { width: 400px; height: 400px; animation-delay: 1.6s; opacity: 0.3; }
+
+  .globe-center {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    font-size: 2rem;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.04); opacity: 0.2; }
+  }
+
+  /* ── FINAL CTA ── */
+  .cta-final {
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .cta-final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(200, 169, 110, 0.07) 0%, transparent 70%);
+  }
+
+  .cta-final-inner {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 120px 5%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-final .section-eyebrow {
+    justify-content: center;
+  }
+
+  .cta-final .section-eyebrow::before { display: none; }
+  .cta-final .section-eyebrow::after {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .cta-final .section-title {
+    color: var(--cream);
+    margin: 0 auto 16px;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .cta-final .section-body {
+    text-align: center;
+    margin: 0 auto 48px;
+    color: rgba(245, 240, 232, 0.5);
+  }
+
+  .cta-final-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-outline-light {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: transparent;
+    border: 1px solid rgba(245, 240, 232, 0.25);
+    padding: 11px 24px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-light:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 48px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 24px;
+    border-top: 1px solid rgba(200, 169, 110, 0.08);
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .footer-logo .logo-text {
+    color: var(--cream);
+    font-size: 1.2rem;
+  }
+
+  .footer-meta {
+    text-align: right;
+  }
+
+  .footer-meta p {
+    font-size: 0.76rem;
+    color: rgba(245, 240, 232, 0.3);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .footer-meta a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .footer-meta a:hover { opacity: 0.8; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-right {
+      padding: 60px 8%;
+      min-height: 600px;
+    }
+
+    .positioning-grid { grid-template-columns: 1fr; }
+    .pain-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .steps::before { display: none; }
+    .fit-layout { grid-template-columns: 1fr; }
+    .fit-visual { height: 300px; }
+    .adv-grid { grid-template-columns: 1fr; }
+    .compare-table { font-size: 0.82rem; }
+    .markets-layout { grid-template-columns: 1fr; }
+    .markets-visual { display: none; }
+    .perks-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .steps { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-meta { text-align: center; }
+    .nav-cta .btn-ghost { display: none; }
+    .compare-table td, .compare-table th { padding: 14px 12px; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--warm-white); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-mark">
+       <img src="rawaura-04.png" alt="RawAura" style="height:44px;width:auto;">
+    </div>
+    <span class="logo-text">Raw<span>Aura</span></span>
+  </a>
+  <div class="nav-cta">
+    <a href="#how" class="btn-ghost">How It Works</a>
+    <a href="#apply" class="btn-primary"><span>Apply as Supplier</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Global B2B Marketplace</div>
+
+    <h1 class="hero-h1">
+      Get Overseas Orders —<br>
+      <em>Without</em> Competing<br>
+      on Price Wars
+    </h1>
+
+    <p class="hero-sub">
+      Raw Aura connects verified UK and US retailers directly with wholesalers and manufacturers seeking long-term, reliable supply partnerships.
+    </p>
+
+    <div class="trust-strip">
+      <span class="trust-chip">Bulk Orders</span>
+      <span class="trust-chip">Verified International Buyers</span>
+      <span class="trust-chip">No Retail Noise</span>
+      <span class="trust-chip">No Agent Dependency</span>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#apply" class="btn-primary"><span>Apply as Wholesaler / Manufacturer</span></a>
+      <a href="#how" class="btn-outline">Book Export Onboarding Call</a>
+    </div>
+  </div>
+
+  <div class="hero-right" id="apply">
+    <div class="form-wrapper">
+      <div class="form-label">Get Started Today</div>
+      <h2 class="form-title">Start Receiving<br>Verified Bulk Orders</h2>
+      <p class="form-desc">Fill out your supplier profile and our team will match you with the right buyers within 30–60 days.</p>
+      <div class="hs-form-frame"
+        data-region="eu1"
+        data-form-id="31e62d4e-1851-4893-af0b-8e0368e7fbd8"
+        data-portal-id="147121627">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITIONING -->
+<section class="positioning">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Designed for Manufacturers</div>
+    <h2 class="section-title reveal">Built for Real Wholesalers —<br><em>Not Small Retail Sellers</em></h2>
+    <p class="section-body reveal">Unlike other marketplaces, Raw Aura is built specifically for wholesalers and manufacturers who want consistent export orders, long-term B2B contracts, and higher-margin bulk supply deals.</p>
+
+    <div class="positioning-grid">
+      <div class="pos-card reveal">
+        <svg class="pos-icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#C8A96E" stroke-width="1" opacity="0.5"/><path d="M13 27V20M20 27V13M27 27V23" stroke="#C8A96E" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Consistent Export Orders</h3>
+        <p>Move beyond seasonal spikes. Build a stable pipeline of international orders that supports your production planning and cash flow.</p>
+      </div>
+      <div class="pos-card reveal">
+        <svg class="pos-icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#C8A96E" stroke-width="1" opacity="0.5"/><path d="M14 20h12M20 14v12" stroke="#C8A96E" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Long-Term B2B Contracts</h3>
+        <p>Connect with buyers who are looking for lasting partnerships, not one-time sample orders that drain your team's time.</p>
+      </div>
+      <div class="pos-card reveal">
+        <svg class="pos-icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#C8A96E" stroke-width="1" opacity="0.5"/><path d="M15 25l5-10 5 10" stroke="#C8A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Higher-Margin Supply Deals</h3>
+        <p>Deal directly with retailers and procurement teams. No trading companies taking a cut. You keep more of what you earn.</p>
+      </div>
+      <div class="pos-card reveal">
+        <svg class="pos-icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#C8A96E" stroke-width="1" opacity="0.5"/><path d="M20 14a6 6 0 100 12 6 6 0 000-12z" stroke="#C8A96E" stroke-width="1.5"/><path d="M20 20l3 2" stroke="#C8A96E" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Serious Buyers Only</h3>
+        <p>We focus exclusively on buyers sourcing at factory scale — not retail customers placing low-volume, high-maintenance orders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">The Problem</div>
+    <h2 class="section-title reveal">Why Manufacturers Struggle<br>on <em>Traditional Platforms</em></h2>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-num">01</div>
+        <h3>Price Competition on Alibaba & 1688</h3>
+        <p>Endless low-price competition erodes margins and turns your factory into a commodity. You work harder to earn less.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">02</div>
+        <h3>Too Many Unqualified Inquiries</h3>
+        <p>Hundreds of messages, but few are serious buyers. You spend more time filtering than fulfilling.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">03</div>
+        <h3>Dependence on Trading Companies</h3>
+        <p>Middlemen control your client relationships and margins, leaving you with little visibility or leverage.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">04</div>
+        <h3>Unstable Order Flow</h3>
+        <p>Seasonal spikes and droughts make capacity planning a nightmare. You need a consistent pipeline, not feast-or-famine cycles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">The Process</div>
+    <h2 class="section-title reveal">Your Direct Channel<br>to <em>Global Retailers</em></h2>
+    <p class="section-body reveal">Four clear steps from profile to contract. No unnecessary intermediaries, no retail distractions.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Submit Your Company Profile</h3>
+        <p>Showcase your production capacity, certifications, MOQ, and product catalogue to verified international buyers.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Buyer Matching & Exposure</h3>
+        <p>Your products are matched with global buyers actively sourcing your specific category using our AI-powered sourcing engine.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Receive RFQs & Bulk Requests</h3>
+        <p>Get verified enquiries directly from procurement teams and retail supply chain buyers — no noise, no tyre-kickers.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Secure Long-Term Contracts</h3>
+        <p>Build stable overseas partnerships and recurring orders that support your factory's growth ambitions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT + CATEGORIES -->
+<section class="fit">
+  <div class="section-inner">
+    <div class="fit-layout">
+      <div>
+        <div class="section-eyebrow reveal-left">Ideal Partners</div>
+        <h2 class="section-title reveal-left">Are You a Strong<br><em>Fit for Raw Aura?</em></h2>
+        <ul class="fit-list">
+          <li>OEM / ODM Manufacturers</li>
+          <li>Private Label Producers</li>
+          <li>Export-Oriented Factories</li>
+          <li>High-Capacity Production Units</li>
+          <li>Certified Manufacturers (ISO, HACCP, CE, FDA)</li>
+          <li>Industrial & Raw Material Producers</li>
+          <li>Packaging & Component Manufacturers</li>
+        </ul>
+      </div>
+      <div class="fit-visual reveal-right">
+        <div class="fit-visual-inner">
+          <div class="form-label" style="color:var(--gold); margin-bottom: 24px; font-size: 0.68rem; letter-spacing: 0.18em;">Top Export Categories</div>
+          <div class="categories-display">
+            <div class="cat-row"><div class="cat-dot"></div>Beauty & Personal Care Manufacturing</div>
+            <div class="cat-row"><div class="cat-dot"></div>Jewelry & Accessories Production</div>
+            <div class="cat-row"><div class="cat-dot"></div>Home Décor & Furniture Factories</div>
+            <div class="cat-row"><div class="cat-dot"></div>Packaging & Raw Materials</div>
+            <div class="cat-row"><div class="cat-dot"></div>Industrial Components & Parts</div>
+            <div class="cat-row"><div class="cat-dot"></div>Certified Consumer Goods</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="compare">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">The Difference</div>
+    <h2 class="section-title reveal">Why Manufacturers<br>Are Joining <em>Raw Aura</em></h2>
+
+    <table class="compare-table reveal">
+      <thead>
+        <tr>
+          <th>Factor</th>
+          <th>Raw Aura</th>
+          <th>Traditional Platforms</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Buyer Intent</td>
+          <td><span class="badge-good">High-Intent Retail Buyers</span></td>
+          <td><span class="badge-bad">Mixed & Low-Intent Traffic</span></td>
+        </tr>
+        <tr>
+          <td>Competition</td>
+          <td><span class="badge-good">Curated Suppliers Only</span></td>
+          <td><span class="badge-bad">Oversaturated Listings</span></td>
+        </tr>
+        <tr>
+          <td>Order Size</td>
+          <td><span class="badge-good">Bulk & Contract Orders</span></td>
+          <td><span class="badge-bad">Small Sample Orders</span></td>
+        </tr>
+        <tr>
+          <td>Pricing Pressure</td>
+          <td><span class="badge-good">Lower — Value-Based Matching</span></td>
+          <td><span class="badge-bad">Extreme Price Wars</span></td>
+        </tr>
+        <tr>
+          <td>Client Ownership</td>
+          <td><span class="badge-good">Direct Factory-Buyer Relationship</span></td>
+          <td><span class="badge-bad">Often Controlled by Traders</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ADVANTAGE -->
+<section class="advantage">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Business Impact</div>
+    <h2 class="section-title reveal" style="color: var(--cream);">Real Business Advantages<br><em>For You</em></h2>
+    <div class="adv-grid">
+      <div class="adv-card reveal">
+        <div class="adv-num">01</div>
+        <h3>Higher Profit Margins</h3>
+        <p>Fewer intermediaries means more revenue stays in your factory, not in a trader's pocket.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-num">02</div>
+        <h3>Stable Export Pipeline</h3>
+        <p>Move from inconsistent seasonal orders to a predictable, growing stream of international demand.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-num">03</div>
+        <h3>Direct Procurement Access</h3>
+        <p>Talk directly to the people who actually buy — retail supply chain managers, private label brands, and B2C ecommerce teams.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-num">04</div>
+        <h3>Increased Factory Utilisation</h3>
+        <p>Fill your capacity gaps with long-run international orders and optimise your production schedule.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-num">05</div>
+        <h3>Long-Term B2B Partnerships</h3>
+        <p>Build relationships that repeat, renew, and grow — not transactional samples that go cold after delivery.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-num">06</div>
+        <h3>UK, US & EU Market Access</h3>
+        <p>Expand into high-value import markets with verified buyers actively seeking your product category.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETS -->
+<section class="markets">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Global Reach</div>
+    <h2 class="section-title reveal">Access High-Growth<br><em>Import Markets</em></h2>
+    <div class="markets-layout">
+      <ul class="market-list">
+        <li class="market-item">
+          <div class="market-flag">🇺🇸</div>
+          <div class="market-info">
+            <h4>United States</h4>
+            <p>Private Label & Retail Chains actively sourcing factories</p>
+          </div>
+        </li>
+        <li class="market-item">
+          <div class="market-flag">🇬🇧</div>
+          <div class="market-info">
+            <h4>United Kingdom</h4>
+            <p>Wholesale distributors and direct importers seeking supply partners</p>
+          </div>
+        </li>
+        <li class="market-item">
+          <div class="market-flag">🌍</div>
+          <div class="market-info">
+            <h4>Africa</h4>
+            <p>High-volume distributors with growing import demand</p>
+          </div>
+        </li>
+        <li class="market-item">
+          <div class="market-flag">🇪🇺</div>
+          <div class="market-info">
+            <h4>Europe</h4>
+            <p>Sustainable product sourcing buyers with premium standards</p>
+          </div>
+        </li>
+        <li class="market-item">
+          <div class="market-flag">🌙</div>
+          <div class="market-info">
+            <h4>Middle East</h4>
+            <p>Bulk procurement buyers driving large-scale import contracts</p>
+          </div>
+        </li>
+      </ul>
+      <div class="markets-visual">
+        <div class="globe-ring"></div>
+        <div class="globe-ring"></div>
+        <div class="globe-ring"></div>
+        <div class="globe-center">🌐</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EARLY SUPPLIER ADVANTAGE -->
+<section class="early">
+  <div class="early-inner">
+    <div class="early-badge reveal">Limited Slots Available</div>
+    <h2 class="section-title reveal">Limited Supplier Slots<br>Per <em>Country & Category</em></h2>
+    <p class="section-body reveal">To maintain a premium buyer experience, Raw Aura approves only a limited number of manufacturers per product category. Early-approved suppliers receive exclusive benefits.</p>
+
+    <div class="perks-grid reveal">
+      <div class="perk">
+        <div class="perk-icon">◆</div>
+        <p>Priority buyer matching with high-intent procurement teams</p>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">◆</div>
+        <p>Featured supplier placement in your category</p>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">◆</div>
+        <p>Direct sourcing introductions to verified retailers</p>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">◆</div>
+        <p>Higher visibility to global buyers actively sourcing now</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="display: flex; align-items: center; gap: 20px; justify-content: center; margin-bottom: 16px;">
+      <div style="flex: 1; max-width: 200px; height: 1px; background: var(--border-light);"></div>
+      <p style="font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500;">Built by Experts</p>
+      <div style="flex: 1; max-width: 200px; height: 1px; background: var(--border-light);"></div>
+    </div>
+    <p class="reveal" style="font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 540px; margin: 0 auto; font-weight: 300; text-align: center;">Raw Aura is part of a next-generation B2B commerce infrastructure, connecting manufacturers directly with verified global buyers through AI-powered sourcing and curated supplier networks.</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-final">
+  <div class="cta-final-inner">
+    <div class="section-eyebrow reveal" style="justify-content: center;">Start Today</div>
+    <h2 class="section-title reveal" style="color: var(--cream); text-align: center; max-width: 100%;">Start Receiving Verified<br><em>Overseas Bulk Orders</em><br>Within 30–60 Days</h2>
+    <p class="section-body reveal" style="text-align: center; margin: 0 auto 48px; color: rgba(245,240,232,0.5);">Apply now to secure your supplier slot before your category fills up. Our team will guide you through the entire onboarding process.</p>
+    <div class="cta-final-actions reveal">
+      <a href="#apply" class="btn-primary"><span>Apply as a Verified Supplier</span></a>
+      <a href="#apply" class="btn-outline-light">Download Supplier Deck</a>
+      <a href="#apply" class="btn-outline-light">Schedule Export Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">
+    <div class="logo-mark">
+       <a href="#" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+  <img src="rawaura-04.png" alt="RawAura" style="height:36px;width:auto;">
+  <span style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#c8a84b;letter-spacing:2px;">RawAura</span>
+</a>
+    </div>
+  <div class="footer-meta">
+    <p>Global B2B Marketplace for Wholesalers & Manufacturers</p>
+    <p>Connecting Suppliers with Verified Retailers, Importers & Distributors Worldwide</p>
+    <p style="margin-top: 8px;">© Raw Aura. All Rights Reserved. A product of Fineasi Limited</p>
+    <p>128 City Road, London EC1V 2NX, United Kingdom</p>
+    <p><a href="mailto:info@rawaura.ai">info@rawaura.ai</a></p>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Steps sequential reveal
+  const stepObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const steps = entry.target.querySelectorAll('.step');
+        steps.forEach((step, i) => {
+          setTimeout(() => step.classList.add('visible'), i * 150);
+        });
+        stepObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const stepsEl = document.querySelector('.steps');
+  if (stepsEl) stepObserver.observe(stepsEl);
+
+  // Fit list sequential reveal
+  const fitObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const items = entry.target.querySelectorAll('li');
+        items.forEach((item, i) => {
+          setTimeout(() => item.classList.add('visible'), i * 100);
+        });
+        fitObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const fitList = document.querySelector('.fit-list');
+  if (fitList) fitObserver.observe(fitList);
+
+  // Market items sequential reveal
+  const marketObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const items = entry.target.querySelectorAll('.market-item');
+        items.forEach((item, i) => {
+          setTimeout(() => item.classList.add('visible'), i * 120);
+        });
+        marketObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  const marketList = document.querySelector('.market-list');
+  if (marketList) marketObserver.observe(marketList);
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
